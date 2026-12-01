@@ -36,6 +36,7 @@ class TestRunnerStatementProviderIT extends AbstractDatabaseTest {
         options.includeObjectExpr = "a_*";
         options.excludeSchemaExpr = "ut3:*_package*";
         options.excludeObjectExpr = "ut3:*_package*";
+        options.supportInfo = false;
         return options;
     }
 

@@ -14,7 +14,8 @@ public enum OptionalFeatures {
     CLIENT_CHARACTER_SET("3.1.2.2130", null),
     RANDOM_EXECUTION_ORDER("3.1.7.2795", null),
     TAGS("3.1.7.3006", null),
-    EXPR("3.1.13", null);
+    EXPR("3.1.13", null),
+    SUPPORT_INFO("3.2.4.4648", null);
 
     private final Version minVersion;
     private final Version maxVersion;

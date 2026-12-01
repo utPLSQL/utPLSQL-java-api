@@ -68,6 +68,9 @@ public class DynamicTestRunnerStatement implements TestRunnerStatement {
                     .addIfNotEmpty("a_exclude_schema_expr", options.excludeSchemaExpr)
                     .addIfNotEmpty("a_exclude_object_expr", options.excludeObjectExpr);
         }
+        if (OptionalFeatures.SUPPORT_INFO.isAvailableFor(utPlSQlVersion)) {
+            builder.addIfNotEmpty("a_support_info", options.supportInfo);
+        }
 
         return builder.build();
     }
