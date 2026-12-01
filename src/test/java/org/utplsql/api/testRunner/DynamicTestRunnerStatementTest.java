@@ -49,6 +49,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -61,6 +62,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -73,6 +75,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -85,6 +88,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -97,6 +101,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -109,6 +114,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -121,6 +127,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -133,6 +140,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -145,6 +153,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -157,6 +166,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(false);
         checkTags(false);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -169,6 +179,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(true);
         checkTags(true);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -181,6 +192,7 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(true);
         checkTags(true);
         checkExpr(false);
+        checkSupportInfo(false);
     }
 
     @Test
@@ -193,6 +205,33 @@ public class DynamicTestRunnerStatementTest {
         checkRandomTestOrder(true);
         checkTags(true);
         checkExpr(true);
+        checkSupportInfo(false);
+    }
+
+    @Test
+    void version_3_2_4_before_support_info_parameters() throws SQLException {
+        initTestRunnerStatementForVersion(Version.create("3.2.4.4647"));
+
+        checkBaseParameters();
+        checkFailOnError(true);
+        checkClientCharacterSet(true);
+        checkRandomTestOrder(true);
+        checkTags(true);
+        checkExpr(true);
+        checkSupportInfo(false);
+    }
+
+    @Test
+    void version_3_2_4_parameters() throws SQLException {
+        initTestRunnerStatementForVersion(Version.create("3.2.4.4648"));
+
+        checkBaseParameters();
+        checkFailOnError(true);
+        checkClientCharacterSet(true);
+        checkRandomTestOrder(true);
+        checkTags(true);
+        checkExpr(true);
+        checkSupportInfo(true);
     }
 
     private OracleConnection getMockedOracleConnection(Object[] expectedFileMapping) throws SQLException {
@@ -310,5 +349,12 @@ public class DynamicTestRunnerStatementTest {
         verify(callableStatement, doesOrDoesNotGetCalled(shouldBeThere)).setString(16, "ut3:*_package*");
         assertThat(sql, doesOrDoesNotContainString("a_exclude_object_expr => ?", shouldBeThere));
         verify(callableStatement, doesOrDoesNotGetCalled(shouldBeThere)).setString(17, "ut3:*_package*");
+    }
+
+    private void checkSupportInfo(boolean shouldBeThere) throws SQLException {
+        String sql = testRunnerStatement.getSql();
+
+        assertThat(sql, doesOrDoesNotContainString("a_support_info => (case ? when 1 then true else false end)", shouldBeThere));
+        verify(callableStatement, doesOrDoesNotGetCalled(shouldBeThere)).setInt(18, 0);
     }
 }

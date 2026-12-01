@@ -35,6 +35,7 @@ public class TestRunnerOptions {
     public Integer randomTestOrderSeed;
     public final Set<String> tags = new LinkedHashSet<>();
     public Integer oraStuckTimeout = 0;
+    public boolean supportInfo = true;
 
     public String getTagsAsString() {
         return String.join(",", tags);

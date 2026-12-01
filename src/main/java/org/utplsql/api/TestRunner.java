@@ -170,6 +170,11 @@ public class TestRunner {
         return this;
     }
 
+    public TestRunner supportInfo(boolean supportInfo) {
+        this.options.supportInfo = supportInfo;
+        return this;
+    }
+
     public TestRunnerOptions getOptions() {
         return options;
     }
