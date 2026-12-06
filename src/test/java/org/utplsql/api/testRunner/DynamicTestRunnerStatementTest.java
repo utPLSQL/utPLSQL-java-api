@@ -234,6 +234,19 @@ public class DynamicTestRunnerStatementTest {
         checkSupportInfo(true);
     }
 
+    @Test
+    void latest_version_parameters() throws SQLException {
+        initTestRunnerStatementForVersion(Version.LATEST);
+
+        checkBaseParameters();
+        checkFailOnError(true);
+        checkClientCharacterSet(true);
+        checkRandomTestOrder(true);
+        checkTags(true);
+        checkExpr(true);
+        checkSupportInfo(true);
+    }
+
     private OracleConnection getMockedOracleConnection(Object[] expectedFileMapping) throws SQLException {
         OracleConnection oracleConnection = mock(OracleConnection.class);
         when(oracleConnection.unwrap(OracleConnection.class))
