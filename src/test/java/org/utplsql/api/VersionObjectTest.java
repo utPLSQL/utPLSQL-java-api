@@ -142,6 +142,13 @@ class VersionObjectTest {
     }
 
     @Test
+    void latestIsTheNewestFrameworkRelease() {
+        assertSame(Version.V3_2_4, Version.LATEST);
+        assertSame(Version.V3_2_4, Version.create("3.2.4"));
+        assertEquals(0, Version.LATEST.compareTo(Version.create("v3.2.4.4686")));
+    }
+
+    @Test
     void isGreaterOrEqualThanFails() {
         // Given version is invalid
         try {

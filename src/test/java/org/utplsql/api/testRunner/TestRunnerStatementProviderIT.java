@@ -103,5 +103,6 @@ class TestRunnerStatementProviderIT extends AbstractDatabaseTest {
         assertThat(stmt.getSql(), containsString("a_random_test_order"));
         assertThat(stmt.getSql(), containsString("a_random_test_order_seed"));
         assertThat(stmt.getSql(), containsString("a_tags"));
+        assertThat(stmt.getSql(), containsString("a_support_info"));
     }
 }

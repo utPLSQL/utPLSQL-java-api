@@ -38,11 +38,17 @@ public class Version implements Comparable<Version> {
     public final static Version V3_1_11 = new Version("3.1.11", 3, 1, 11, 3557, true);
     public final static Version V3_1_12 = new Version("3.1.12", 3, 1, 12, 3876, true);
     public final static Version V3_1_13 = new Version("3.1.13", 3, 1, 13, 3592, true);
+    public final static Version V3_1_14 = new Version("3.1.14", 3, 1, 14, 4197, true);
+    public final static Version V3_2_01 = new Version("3.2.01", 3, 2, 1, 4373, true);
+    public final static Version V3_2_2 = new Version("3.2.2", 3, 2, 2, 4414, true);
+    public final static Version V3_2_3 = new Version("3.2.3", 3, 2, 3, 4508, true);
+    public final static Version V3_2_4 = new Version("3.2.4", 3, 2, 4, 4686, true);
 
     private final static Map<String, Version> knownVersions =
-            Stream.of(V3_0_0, V3_0_1, V3_0_2, V3_0_3, V3_0_4, V3_1_0, V3_1_1, V3_1_2, V3_1_3, V3_1_4, V3_1_5, V3_1_6, V3_1_7, V3_1_8, V3_1_9, V3_1_10, V3_1_11, V3_1_13)
+            Stream.of(V3_0_0, V3_0_1, V3_0_2, V3_0_3, V3_0_4, V3_1_0, V3_1_1, V3_1_2, V3_1_3, V3_1_4, V3_1_5, V3_1_6, V3_1_7, V3_1_8, V3_1_9, V3_1_10, V3_1_11, V3_1_12, V3_1_13,
+                            V3_1_14, V3_2_01, V3_2_2, V3_2_3, V3_2_4)
                     .collect(toMap(Version::toString, Function.identity()));
-    public final static Version LATEST = V3_1_13;
+    public final static Version LATEST = V3_2_4;
 
     private final String origString;
     private final Integer major;
