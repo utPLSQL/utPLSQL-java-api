@@ -1,7 +1,7 @@
 # Contributing
 
 Changes are welcome from all members of the community.
-This is the single place for contribution rules: setup, workflow, standards and releasing. AI coding agents follow it too, and [AGENTS.md](AGENTS.md) adds only agent-specific rules.
+This is the single place for contribution rules: setup, workflow, standards and releasing.
 
 ## Getting started
 
